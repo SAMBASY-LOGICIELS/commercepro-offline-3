@@ -126,12 +126,12 @@
       transition: background 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s;
     }
     .nav-btn .ico { color: var(--nav-c); width: 19px; height: 19px; }
-    .nav-btn:nth-child(1) { --nav-c: #34d399; }
-    .nav-btn:nth-child(2) { --nav-c: #38bdf8; }
-    .nav-btn:nth-child(3) { --nav-c: #c4b5fd; }
-    .nav-btn:nth-child(4) { --nav-c: #fbbf24; }
-    .nav-btn:nth-child(5) { --nav-c: #22d3ee; }
-    .nav-btn:nth-child(6) { --nav-c: #fb7185; }
+    .nav-btn:nth-of-type(1) { --nav-c: #34d399; }
+    .nav-btn:nth-of-type(2) { --nav-c: #38bdf8; }
+    .nav-btn:nth-of-type(3) { --nav-c: #c4b5fd; }
+    .nav-btn:nth-of-type(4) { --nav-c: #fbbf24; }
+    .nav-btn:nth-of-type(5) { --nav-c: #22d3ee; }
+    .nav-btn:nth-of-type(6) { --nav-c: #fb7185; }
     .nav-btn:hover {
       background: rgba(255, 255, 255, 0.13);
       color: #ffffff;
@@ -630,10 +630,33 @@
 #licPrice{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;font-size:13px;color:#78350f;margin-top:12px}
 #licBadge{cursor:pointer;border:0;color:#fff;font:inherit;font-size:12px;font-weight:600}
 
-  </style>
+  
+/* ===== v2 : en-tête, panneau, identité ===== */
+.hdr-nav{display:flex;gap:6px;margin-right:10px}.brand-box{flex:1}
+.hbtn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);border-radius:10px;padding:7px 11px;font:600 12.5px system-ui,sans-serif;transition:.15s}
+.hbtn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}.hbtn .ico{width:17px;height:17px}
+#btnHome{background:linear-gradient(90deg,#facc15,#fb923c);color:#1e1b4b}
+@media(max-width:560px){.hbtn span{display:none}.hbtn{padding:8px 10px}.hdr-nav{gap:4px;margin-right:4px}#shopHeaderMode{display:none}}
+aside .nav-btn .ico{background:rgba(255,255,255,.1);padding:5px;border-radius:9px;width:30px;height:30px;box-sizing:border-box}
+aside .nav-btn.active .ico{background:rgba(30,27,75,.15)}
+.side-type{background:linear-gradient(135deg,rgba(250,204,21,.18),rgba(251,146,60,.12));border:1px solid rgba(250,204,21,.45);border-radius:12px;padding:9px 10px;margin-bottom:6px}
+.side-type label{display:flex;align-items:center;gap:7px;color:#fde68a;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px}
+.side-type label .ico{width:17px;height:17px;color:#facc15}
+.side-type select{width:100%;padding:8px;border-radius:8px;border:0;font:600 13px system-ui,sans-serif;background:#fff;color:#1e1b4b}
+body.menu-collapsed .app-shell{grid-template-columns:1fr}body.menu-collapsed aside{display:none}
+@media(max-width:768px){body.menu-open aside{display:flex;position:fixed;top:54px;left:0;bottom:0;width:82vw;max-width:300px;z-index:900;overflow:auto}
+body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#0007;z-index:890}}
+#idModal{display:none;position:fixed;inset:0;z-index:970;background:rgba(6,18,43,.72);align-items:center;justify-content:center;padding:12px;overflow:auto}
+#idBox{background:#fff;border-radius:16px;border:3px solid #e6b84a;padding:18px;width:min(640px,100%);max-height:96vh;overflow:auto}
+#idBox h3{margin:0 0 4px;color:#172554;display:flex;align-items:center;gap:8px}
+#idBox textarea{width:100%;min-height:96px;font:12px ui-monospace,Consolas,monospace;padding:8px;border:1px solid #94a3b8;border-radius:8px;margin-top:6px}
+#rqOut{display:none;margin-top:14px;padding-top:12px;border-top:2px dashed #cbd5e1}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
 </head>
 <body>
   <header>
+    <div class="hdr-nav no-print"><button class="hbtn" type="button" id="btnBack" onclick="goBack()" title="Retour"><svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Retour</span></button><button class="hbtn" type="button" id="btnHome" onclick="goHome()" title="Accueil"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Accueil</span></button><button class="hbtn" type="button" id="btnMenu" onclick="toggleMenu()" title="Menu"><svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Menu</span></button></div>
     <div class="brand-box">
       <img id="headerLogoImg" class="header-logo" src="./brand-banner.jpg" alt="Logo" />
       <div style="min-width:0;">
@@ -649,6 +672,7 @@
 
   <div class="app-shell">
     <aside>
+      <div class="side-type"><label for="cfgMode"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Type de commerce</label><select id="cfgMode" onchange="saveMode()"><option value="Commerce général">Commerce général</option><option value="Grossiste / Semi-gros">Grossiste / Semi-gros</option><option value="Quincaillerie / Matériaux">Quincaillerie / Matériaux</option><option value="Services & Vente">Services & Vente</option></select></div>
       <button class="nav-btn active" data-tab="pos">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         Caisse & Facturation
@@ -673,6 +697,7 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Entreprise, Sync & Sauvegarde
       </button>
+      <button class="nav-btn" type="button" onclick="Licence.open(true)" style="margin-top:auto;--nav-c:#facc15"><svg class="ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>Licence &amp; activation</button>
     </aside>
 
     <main>
@@ -983,114 +1008,22 @@
 
       <!-- 6. PARAMÈTRES, IDENTITÉ VISUELLE & SYNCHRONISATION -->
       <section id="tab-settings" style="display:none;">
-        <div class="card locked" id="identityCard">
-          <h3 class="section-title">
-            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Identité de l'entreprise & du propriétaire (Accueil & Factures)
+        <div class="card" id="identityCard">
+          <h3 class="section-title"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Identité de l'entreprise &amp; du propriétaire (Accueil &amp; Factures)
           </h3>
           <div class="admin-bar" id="adminBar">
-            <span id="adminBarText">Section protégée : seul l'administrateur peut modifier l'identité, le logo et la photo.</span>
-            <button class="btn-sm" id="adminToggleBtn" type="button" onclick="toggleAdminLock()">Déverrouiller</button>
+            <span id="adminBarText"></span>
+            <button class="btn" id="idActBtn" type="button" onclick="openIdModal()"><svg class="ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="idActTxt">Activer</span></button>
           </div>
           <div class="form-grid">
+            <div class="field-group"><label>Nom de l'entreprise / Boutique *</label><input id="cfgShopName" type="text" placeholder="—" disabled /></div><div class="field-group"><label>Nom du propriétaire / Gérant</label><input id="cfgOwnerName" type="text" placeholder="—" disabled /></div><div class="field-group"><label>Activité / Slogan</label><input id="cfgTagline" type="text" placeholder="—" disabled /></div><div class="field-group"><label>Téléphone(s)</label><input id="cfgPhone" type="text" placeholder="—" disabled /></div><div class="field-group"><label>Adresse complète</label><input id="cfgAddress" type="text" placeholder="—" disabled /></div><div class="field-group"><label>Email / Site web</label><input id="cfgEmail" type="text" placeholder="—" disabled /></div><div class="field-group"><label>NINEA / RC / NIF (optionnel)</label><input id="cfgTaxId" type="text" placeholder="—" disabled /></div>
             <div class="field-group">
-              <label>Nom de l'entreprise / Boutique *</label>
-              <input id="cfgShopName" type="text" placeholder="Ex: Samba Sy Logiciels" />
-            </div>
-            <div class="field-group">
-              <label>Nom du propriétaire / Gérant</label>
-              <input id="cfgOwnerName" type="text" placeholder="Ex: M. Samba Sy" />
-            </div>
-            <div class="field-group">
-              <label>Activité / Slogan</label>
-              <input id="cfgTagline" type="text" placeholder="Ex: La Rénovation Digitale — Commerce Général" />
-            </div>
-            <div class="field-group">
-              <label>Téléphone(s)</label>
-              <input id="cfgPhone" type="text" placeholder="Ex: +221 77 000 00 00" />
-            </div>
-            <div class="field-group">
-              <label>Adresse complète</label>
-              <input id="cfgAddress" type="text" placeholder="Ex: Kaffrine, Sénégal" />
-            </div>
-            <div class="field-group">
-              <label>Email / Site web</label>
-              <input id="cfgEmail" type="text" placeholder="Ex: contact@sambasylogiciels.sn" />
-            </div>
-            <div class="field-group">
-              <label>NINEA / RC / NIF (optionnel)</label>
-              <input id="cfgTaxId" type="text" placeholder="Ex: NINEA 001234567" />
-            </div>
-            <div class="field-group">
-              <label>Devise & Profil</label>
-              <div style="display:flex;gap:6px;">
-                <input id="cfgCurrency" type="text" placeholder="FCFA" style="width:90px;" />
-                <select id="cfgMode" style="flex:1;">
-                  <option value="Commerce général">Commerce général</option>
-                  <option value="Grossiste / Semi-gros">Grossiste / Semi-gros</option>
-                  <option value="Quincaillerie / Matériaux">Quincaillerie / Matériaux</option>
-                  <option value="Services & Vente">Services & Vente</option>
-                </select>
-              </div>
+              <label>Devise &amp; Profil</label>
+              <div style="display:flex;gap:6px;"><input id="cfgCurrency" type="text" placeholder="FCFA" style="width:90px;" /></div>
             </div>
           </div>
-
-          <h4 style="margin:16px 0 0;color:#172554;font-size:15px;">Logo, photo du propriétaire et cachet <span style="font-weight:500;color:#64748b;font-size:12px;">(imprimés sur les factures)</span></h4>
-          <p class="hint" style="margin:2px 0 0;">Touchez un bouton ci-dessous : le code administrateur est demandé une seule fois, puis le sélecteur de fichier s'ouvre. Terminez avec « Enregistrer ».</p>
-          <div class="media-grid">
-            <div class="media-box">
-              <strong>Logo de l'entreprise</strong>
-              <img id="previewLogo" class="media-preview" src="./brand-banner.jpg" alt="Aperçu Logo" />
-              <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-                <label class="btn-sm" onclick="pickImage(event, this)">
-                  <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  Choisir Logo
-                  <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'logoDataUrl')" />
-                </label>
-                <button class="btn-sm" type="button" onclick="resetDefaultImage('logoDataUrl')">
-                  <svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-                  Défaut
-                </button>
-              </div>
-            </div>
-
-            <div class="media-box">
-              <strong>Photo du propriétaire / Gérant</strong>
-              <img id="previewOwner" class="media-preview" src="./brand-banner.jpg" alt="Aperçu Photo" />
-              <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-                <label class="btn-sm" onclick="pickImage(event, this)">
-                  <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                  Choisir Photo
-                  <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'ownerPhotoDataUrl')" />
-                </label>
-                <button class="btn-sm" type="button" onclick="resetDefaultImage('ownerPhotoDataUrl')">
-                  <svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-                  Défaut
-                </button>
-              </div>
-            </div>
-
-            <div class="media-box">
-              <strong>Cachet de l'entreprise</strong>
-              <img id="previewStamp" class="media-preview" style="object-fit:contain;" alt="Aperçu Cachet" />
-              <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-                <label class="btn-sm" onclick="pickImage(event, this)">
-                  <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
-                  Insérer le cachet
-                  <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'stampDataUrl')" />
-                </label>
-                <button class="btn-sm" type="button" onclick="resetDefaultImage('stampDataUrl')">Retirer</button>
-              </div>
-              <p class="hint">Imprimé en bas de la facture, sous « Cachet &amp; Signature ».</p>
-            </div>
-          </div>
-
-          <div style="margin-top:14px;">
-            <button class="btn" onclick="saveSettings()">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              Enregistrer l'identité & les images
-            </button>
-          </div>
+          <div style="margin-top:14px;"><button class="btn" onclick="saveSettings()">Enregistrer la devise</button></div>
         </div>
 
         <!-- Synchronisation en ligne PC (.exe) <-> Téléphone (.apk) -->
@@ -1217,6 +1150,20 @@
     </div>
   </div>
 
+<div id="idModal" class="no-print"><div id="idBox">
+  <h3><svg class="ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Activation de l'identité</h3>
+  <p class="hint" style="margin:0 0 8px">Remplissez le formulaire puis touchez « GÉNÉRER LE CODE ». Envoyez le bloc obtenu à Samba Sy Logiciels.</p>
+  <div class="form-grid"><div class="field-group"><label>Nom de l'entreprise / Boutique *</label><input id="rqShop" type="text" placeholder="Ex: Boutique Ndiaye" /></div><div class="field-group"><label>Nom du propriétaire / Gérant</label><input id="rqOwner" type="text" placeholder="Ex: M. Ndiaye" /></div><div class="field-group"><label>Activité / Slogan</label><input id="rqTag" type="text" placeholder="Ex: Commerce général" /></div><div class="field-group"><label>Téléphone(s)</label><input id="rqPhone" type="text" placeholder="+221 77 000 00 00" /></div><div class="field-group"><label>Adresse complète</label><input id="rqAddr" type="text" placeholder="Ex: Kaffrine, Sénégal" /></div><div class="field-group"><label>Email / Site web</label><input id="rqEmail" type="text" placeholder="" /></div><div class="field-group"><label>NINEA / RC / NIF (optionnel)</label><input id="rqTax" type="text" placeholder="" /></div></div>
+  <div class="row-btns"><button class="btn" type="button" onclick="genRequest()">GÉNÉRER LE CODE</button><button class="btn-sm" type="button" onclick="document.getElementById('idModal').style.display='none'">Fermer</button></div>
+  <div id="rqOut">
+    <b>1. Envoyez cette demande :</b>
+    <textarea id="rqText" readonly></textarea>
+    <div class="row-btns"><button class="btn btn-success" type="button" onclick="sendReqWA()">Envoyer par WhatsApp</button><button class="btn-sm" type="button" onclick="copyReq()">Copier</button></div>
+    <p style="margin:14px 0 0"><b>2. Collez ici le code d'activation reçu :</b></p>
+    <textarea id="rqCode" placeholder="SSL-XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
+    <div class="row-btns"><button class="btn" type="button" onclick="applyCode()">Activer</button></div>
+  </div>
+</div></div>
 <button id="soundBtn" type="button" aria-label="Son"><svg viewBox="0 0 24 24" id="sndIco"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndTxt"></span></button>
 <div id="door" role="button" tabindex="0" aria-label="Ouvrir le programme">
   <div class="leaf l"><div class="inner">
@@ -1243,7 +1190,7 @@
   <div id="licDevRow"><div id="licDev"></div><button class="btn-sm" type="button" id="licCopy">Copier</button></div>
   <p><b>2.</b> Collez ici le code d'activation reçu :</p>
   <textarea id="licInput" placeholder="SSL-XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
-  <div id="licBtns"><button class="btn-sm" type="button" id="licBtn" style="background:#15803d;color:#fff">Activer</button><button class="btn-sm" type="button" id="licDemoBtn" style="display:none">Continuer en mode démo</button></div>
+  <div id="licBtns"><button class="btn-sm" type="button" onclick="document.getElementById('licGate').style.display='none';switchTab('settings');openIdModal()">Faire une demande de code</button><button class="btn-sm" type="button" id="licBtn" style="background:#15803d;color:#fff">Activer</button><button class="btn-sm" type="button" id="licDemoBtn" style="display:none">Continuer en mode démo</button></div>
   <div id="licPrice"><b>Licence annuelle : 20 000 F</b> — paiement Wave : <b>77 575 12 48</b><br>Partage avec un autre appareil : <b>5 000 F</b><br>Démo : 3 jours, 2 clients, 2 personnels maximum.<br>Contact : 77 573 12 48 / 76 277 89 55</div>
 </div></div>
 
@@ -1254,7 +1201,7 @@ function b32dec(s){let b=0,v=0;const o=[];for(const c of s){const i=B32.indexOf(
 function normId(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
 async function devHash(id){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("SSL-DEV:"+normId(id)));return new Uint8Array(d).slice(0,8);}
 async function buildPayload(id,kind,issueDay,dur,serial){const p=new Uint8Array(18);p[0]=1;p[1]=kind;p[2]=issueDay>>8;p[3]=issueDay&255;p[4]=dur>>8;p[5]=dur&255;p[6]=serial>>>24;p[7]=(serial>>>16)&255;p[8]=(serial>>>8)&255;p[9]=serial&255;p.set(await devHash(id),10);return p;}
-function parsePayload(p){if(!p||p.length<18||p[0]!==1)return null;return{kind:p[1],issueDay:(p[2]<<8)|p[3],dur:(p[4]<<8)|p[5],serial:((p[6]<<24)|(p[7]<<16)|(p[8]<<8)|p[9])>>>0,dev:p.slice(10,18)};}
+function parsePayload(p){if(!p||p.length<18||(p[0]!==1&&p[0]!==2))return null;return{kind:p[1],issueDay:(p[2]<<8)|p[3],dur:(p[4]<<8)|p[5],serial:((p[6]<<24)|(p[7]<<16)|(p[8]<<8)|p[9])>>>0,dev:p.slice(10,18)};}
 function fmtCode(s){return"SSL-"+s.match(/.{1,6}/g).join("-");}
 function cleanCode(c){c=String(c||"").trim().toUpperCase();if(c.startsWith("SSL-"))c=c.slice(4);return c.replace(/[^A-Z2-9]/g,"");}
 function hex2u8(h){const o=new Uint8Array(h.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(h.substr(i*2,2),16);return o;}
@@ -1274,11 +1221,13 @@ const Licence=(()=>{
   async function key(){if(!pub)pub=await crypto.subtle.importKey("raw",hex2u8(LIC_PUB),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);return pub;}
   async function check(code){
     const raw=b32dec(cleanCode(code));if(!raw||raw.length<82)return{err:"Code illisible ou incomplet."};
-    const pl=raw.slice(0,18),sig=raw.slice(18,82);
+    let n=18,idb=null;if(raw[0]===2){n=20+((raw[18]<<8)|raw[19]);if(raw.length<n+64)return{err:"Code illisible ou incomplet."};idb=raw.slice(20,n);}
+    const pl=raw.slice(0,n),sig=raw.slice(n,n+64);
     let ok=false;try{ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},await key(),sig,pl);}catch(_){return{err:"Vérification impossible sur cet appareil."};}
     if(!ok)return{err:"Code invalide (signature incorrecte)."};
     const p=parsePayload(pl);if(!p)return{err:"Format de code inconnu."};
     const h=await devHash(rec.id);if(h.some((b,i)=>b!==p.dev[i]))return{err:"Ce code a été émis pour un autre appareil."};
+    if(idb){try{p.ident=JSON.parse(new TextDecoder().decode(idb));}catch(_){return{err:"Identité du code illisible."};}}
     return{p};
   }
   function expiry(){let exp=0;[...rec.codes].sort((a,b)=>a.at-b.at).forEach(c=>{if(c.dur){exp=Math.max(c.at,exp)+c.dur*DAYMS;}});return exp;}
@@ -1311,7 +1260,7 @@ const Licence=(()=>{
     if(today<p.issueDay-1)return{err:"La date de l'appareil est antérieure à l'émission du code. Vérifiez l'horloge."};
     if(today>p.issueDay+45)return{err:"Ce code a expiré (à activer dans les 45 jours). Demandez-en un nouveau."};
     rec.codes.push({code:code.trim(),at:now(),dur:p.dur,serial:p.serial});rec.seen=Math.max(rec.seen,now());
-    await persist();compute();render();return{ok:true};
+    await persist();compute();render();if(p.ident&&window.applyLicenceIdentity)await window.applyLicenceIdentity(p.ident);return{ok:true};
   }
   function render(){
     const g=document.getElementById("licGate"),b=document.getElementById("licBadge");
@@ -1534,147 +1483,39 @@ const Licence=(()=>{
       document.getElementById("cfgMode").value = state.settings.mode || "Commerce général";
       document.getElementById("cfgSyncRoom").value = state.settings.syncRoom || "";
 
-      document.getElementById("previewLogo").src = logoSrc;
-      document.getElementById("previewOwner").src = ownerSrc;
-      setStampPreview();
+      applyAdminLockUI();
     }
 
-    // Met à jour uniquement les images (sans écraser les champs texte en cours de saisie)
-    const STAMP_EMPTY = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88'><rect width='88' height='88' fill='#f8fafc'/><circle cx='44' cy='44' r='30' fill='none' stroke='#94a3b8' stroke-width='2' stroke-dasharray='5 4'/><text x='44' y='48' font-size='10' text-anchor='middle' fill='#64748b' font-family='sans-serif'>Aucun cachet</text></svg>");
-    function setStampPreview() { document.getElementById("previewStamp").src = state.settings.stampDataUrl || STAMP_EMPTY; }
-    function refreshImages() {
-      const logoSrc = state.settings.logoDataUrl || DEFAULT_BRAND_IMG;
-      const ownerSrc = state.settings.ownerPhotoDataUrl || DEFAULT_BRAND_IMG;
-      document.getElementById("headerLogoImg").src = logoSrc;
-      document.getElementById("homeWelcomePhoto").src = ownerSrc;
-      document.getElementById("previewLogo").src = logoSrc;
-      document.getElementById("previewOwner").src = ownerSrc;
-      setStampPreview();
-    }
-
-    // ---------- Verrou administrateur (identité de l'entreprise) ----------
-    const ADMIN_HASH = "a60a09026e3b85ee44c1a2fba509c6438e996fb2c0a335995b6c6dfe004e3b6f";
-    const IDENTITY_IDS = ["cfgShopName", "cfgOwnerName", "cfgTagline", "cfgPhone", "cfgAddress", "cfgEmail", "cfgTaxId"];
-    const IDENTITY_KEYS = ["shopName", "ownerName", "tagline", "phone", "address", "email", "taxId", "logoDataUrl", "ownerPhotoDataUrl", "stampDataUrl"];
-    let adminUnlocked = false;
-    let adminFails = 0;
-    let adminBlockedUntil = 0;
-
-    async function adminHash(code) {
-      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(code).trim()), "PBKDF2", false, ["deriveBits"]);
-      const bits = await crypto.subtle.deriveBits(
-        { name: "PBKDF2", salt: new TextEncoder().encode("commercepro-admin-v1"), iterations: 200000, hash: "SHA-256" },
-        base, 256
-      );
-      return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
+    // ---------- Identité : fournie uniquement par code d'activation signé ----------
+    const IDENTITY_KEYS = ["shopName", "ownerName", "tagline", "phone", "address", "email", "taxId", "identityConfigured", "identityLocked", "identityAt"];
     function applyAdminLockUI() {
-      IDENTITY_IDS.forEach((id) => { document.getElementById(id).disabled = !adminUnlocked; });
-      document.getElementById("identityCard").classList.toggle("locked", !adminUnlocked);
-      const bar = document.getElementById("adminBar");
-      bar.classList.toggle("open", adminUnlocked);
-      document.getElementById("adminBarText").textContent = adminUnlocked
-        ? "Mode administrateur actif : vous pouvez modifier l'identité, le logo et la photo."
-        : "Section protégée : seul l'administrateur peut modifier l'identité, le logo et la photo.";
-      document.getElementById("adminToggleBtn").textContent = adminUnlocked ? "Verrouiller" : "Déverrouiller";
+      const L = !!state.settings.identityLocked;
+      document.getElementById("identityCard").classList.toggle("locked", L);
+      document.getElementById("adminBar").classList.toggle("open", L);
+      document.getElementById("adminBarText").textContent = L
+        ? "Identité activée le " + new Date(state.settings.identityAt || Date.now()).toLocaleDateString("fr-FR") + " : verrouillée, non modifiable."
+        : "Section protégée : l'identité s'obtient par un code d'activation (bouton Activer).";
+      document.getElementById("idActTxt").textContent = L ? "Renouveler" : "Activer";
     }
-
-    function lockAdmin() { adminUnlocked = false; applyAdminLockUI(); }
-
-    async function unlockAdmin() {
-      const wait = adminBlockedUntil - Date.now();
-      if (wait > 0) return notify(`Trop d'essais. Réessayez dans ${Math.ceil(wait / 1000)} secondes.`, "err");
-      const code = await askSecret("Saisissez le code administrateur :");
-      if (code === null) return false;
-      let ok = false;
-      try { ok = (await adminHash(code)) === ADMIN_HASH; }
-      catch (_) { notify("Vérification impossible sur cet appareil.", "err"); return false; }
-      if (ok) {
-        adminFails = 0;
-        adminUnlocked = true;
-        applyAdminLockUI();
-        notify("Mode administrateur activé.", "ok");
-        return true;
-      }
-      adminFails++;
-      if (adminFails >= 5) { adminBlockedUntil = Date.now() + 60000; adminFails = 0; }
-      notify("Code incorrect.", "err");
-      return false;
-    }
-
-    async function toggleAdminLock() {
-      if (adminUnlocked) { lockAdmin(); notify("Section verrouillée."); }
-      else await unlockAdmin();
-    }
-
-    function handleImageUpload(event, fieldKey) {
-      const file = event.target.files[0];
-      if (!adminUnlocked) { event.target.value = ""; return notify("Section protégée : déverrouillez avec le code administrateur.", "err"); }
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const isStamp = fieldKey === "stampDataUrl";
-          const maxDim = isStamp ? 380 : 260;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          if (!isStamp) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
-          ctx.drawImage(img, 0, 0, w, h);
-          state.settings[fieldKey] = isStamp ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.84);
-          refreshImages();
-        };
-        img.onerror = () => notify("Image illisible. Choisissez un fichier JPG, PNG ou WEBP.", "err");
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = "";
-    }
-
-    async function pickImage(ev, label) {
-      if (adminUnlocked) return;
-      ev.preventDefault();
-      if (await unlockAdmin()) label.querySelector("input").click();
-    }
-
-    async function resetDefaultImage(fieldKey) {
-      if (!adminUnlocked && !(await unlockAdmin())) return;
-      state.settings[fieldKey] = fieldKey === "stampDataUrl" ? "" : DEFAULT_BRAND_IMG;
-      refreshImages();
+    function lockAdmin() {}
+    async function saveMode() {
+      state.settings.mode = document.getElementById("cfgMode").value;
+      await dbPut("settings", state.settings);
+      document.getElementById("shopHeaderMode").textContent = `(${state.settings.mode})`;
+      notify("Type de commerce enregistré.", "ok");
     }
 
     async function saveSettings() {
-      const identity = adminUnlocked ? {
-        shopName: document.getElementById("cfgShopName").value.trim() || "Samba Sy Logiciels",
-        ownerName: document.getElementById("cfgOwnerName").value.trim(),
-        tagline: document.getElementById("cfgTagline").value.trim(),
-        phone: document.getElementById("cfgPhone").value.trim(),
-        address: document.getElementById("cfgAddress").value.trim(),
-        email: document.getElementById("cfgEmail").value.trim(),
-        taxId: document.getElementById("cfgTaxId").value.trim(),
-        identityConfigured: true
-      } : {};
       state.settings = {
         ...state.settings,
         id: "config",
-        ...identity,
         currency: document.getElementById("cfgCurrency").value.trim() || "FCFA",
         mode: document.getElementById("cfgMode").value,
         syncRoom: document.getElementById("cfgSyncRoom").value.trim()
       };
       await dbPut("settings", state.settings);
       await refreshState();
-      notify(adminUnlocked ? "Paramètres, identité, logo et photo enregistrés." : "Paramètres enregistrés (l'identité reste protégée).", "ok");
-      lockAdmin();
+      notify("Paramètres enregistrés.", "ok");
     }
 
     function renderKPIs() {
@@ -2315,7 +2156,7 @@ const Licence=(()=>{
       if (data.settings && typeof data.settings === "object") {
         const incoming = { ...data.settings };
         // Identité protégée : reprise seulement si déverrouillé, ou si jamais configurée sur cet appareil (réinstallation)
-        if (!adminUnlocked && state.settings.identityConfigured) {
+        if (state.settings.identityConfigured) {
           identitySkipped = IDENTITY_KEYS.some((k) => incoming[k] !== undefined && incoming[k] !== state.settings[k]);
           IDENTITY_KEYS.forEach((k) => delete incoming[k]);
           delete incoming.identityConfigured;
@@ -2868,14 +2709,20 @@ const Licence=(()=>{
       document.getElementById("btnPdfLabel").textContent = "Imprimer / Partager (PDF)";
     }
 
-    function switchTab(tab) {
-      if (adminUnlocked && tab !== "settings") lockAdmin();
+    const navStack = []; let curTab = "pos";
+    function switchTab(tab, noPush) {
+      if (!noPush && tab !== curTab) navStack.push(curTab);
+      curTab = tab; document.body.classList.remove("menu-open"); window.scrollTo(0, 0);
       document.querySelectorAll("main > section").forEach((sec) => { sec.style.display = "none"; });
       const target = document.getElementById("tab-" + tab);
       if (target) target.style.display = tab === "pos" ? "grid" : "block";
       document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     }
 
+    function goBack() { switchTab(navStack.pop() || "pos", true); }
+    function goHome() { switchTab("pos"); }
+    function toggleMenu() { document.body.classList.toggle(matchMedia("(max-width:768px)").matches ? "menu-open" : "menu-collapsed"); }
+    document.addEventListener("click", (e) => { if (document.body.classList.contains("menu-open") && !e.target.closest("aside,#btnMenu")) document.body.classList.remove("menu-open"); });
     applyAdminLockUI();
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -2913,6 +2760,21 @@ const Licence=(()=>{
     });
   </script>
   <script>
+const WA_ADMIN="221775731248";let reqMsg="";
+const $q=i=>document.getElementById(i);
+function b64e(s){let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function openIdModal(){const c=state.settings.identityConfigured,m={rqShop:"shopName",rqOwner:"ownerName",rqTag:"tagline",rqPhone:"phone",rqAddr:"address",rqEmail:"email",rqTax:"taxId"};
+  Object.keys(m).forEach(k=>$q(k).value=c?(state.settings[m[k]]||""):"");$q("rqOut").style.display="none";$q("idModal").style.display="flex";}
+function genRequest(){const v=k=>$q(k).value.trim();if(!v("rqShop"))return notify("Le nom de l'entreprise est obligatoire.","err");
+  const o={v:1,d:Licence.id,n:v("rqShop"),o:v("rqOwner"),t:v("rqTag"),p:v("rqPhone"),a:v("rqAddr"),e:v("rqEmail"),x:v("rqTax")};
+  reqMsg="📋 *DEMANDE DE CODE — CommercePro*\n(Samba Sy Logiciels)\n\n🏪 "+o.n+(o.o?"\n👤 "+o.o:"")+(o.p?"\n📞 "+o.p:"")+"\n🖥️ Appareil : "+o.d+"\n\nCode de demande :\nSSLREQ:"+b64e(JSON.stringify(o));
+  $q("rqText").value=reqMsg;$q("rqOut").style.display="block";}
+function sendReqWA(){window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(reqMsg),"_blank");}
+async function copyReq(){try{await navigator.clipboard.writeText(reqMsg);}catch(_){$q("rqText").select();document.execCommand("copy");}notify("Demande copiée.","ok");}
+async function applyCode(){const r=await Licence.activate($q("rqCode").value);if(r.err)return notify(r.err,"err");$q("rqCode").value="";$q("idModal").style.display="none";notify("Code accepté : identité activée et verrouillée.","ok");}
+window.applyLicenceIdentity=async function(i){Object.assign(state.settings,{shopName:i.n||state.settings.shopName,ownerName:i.o||"",tagline:i.t||"",phone:i.p||"",address:i.a||"",email:i.e||"",taxId:i.x||"",identityConfigured:true,identityLocked:true,identityAt:Date.now()});await dbPut("settings",state.settings);await refreshState();};
+</script>
+<script>
 /* ===== PORTE : ouverture, son de marché, message de bienvenue ===== */
 (function(){
   const $=id=>document.getElementById(id),door=$("door"),btn=$("soundBtn");
