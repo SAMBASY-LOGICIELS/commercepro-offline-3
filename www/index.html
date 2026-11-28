@@ -652,6 +652,10 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
 #idBox textarea{width:100%;min-height:96px;font:12px ui-monospace,Consolas,monospace;padding:8px;border:1px solid #94a3b8;border-radius:8px;margin-top:6px}
 #rqOut{display:none;margin-top:14px;padding-top:12px;border-top:2px dashed #cbd5e1}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.side-media{background:rgba(255,255,255,.07);border:1px solid rgba(165,180,252,.35);border-radius:12px;padding:9px 10px;margin-bottom:6px}
+.sm-title{display:flex;align-items:center;gap:7px;color:#c7d2fe;font-size:10.5px;font-weight:700;letter-spacing:.6px;margin-bottom:7px}.sm-title .ico{width:17px;height:17px;color:#38bdf8}
+.sm-row{display:flex;align-items:center;gap:8px;margin-top:5px;color:#e0e7ff;font-size:12.5px}.sm-row img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff;border:1px solid rgba(255,255,255,.4)}
+.sm-row span{flex:1}.sm-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}.sm-btn:hover{background:#facc15;color:#1e1b4b}.sm-btn .ico{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -673,6 +677,7 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
   <div class="app-shell">
     <aside>
       <div class="side-type"><label for="cfgMode"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Type de commerce</label><select id="cfgMode" onchange="saveMode()"><option value="Commerce général">Commerce général</option><option value="Grossiste / Semi-gros">Grossiste / Semi-gros</option><option value="Quincaillerie / Matériaux">Quincaillerie / Matériaux</option><option value="Services & Vente">Services & Vente</option></select></div>
+      <div class="side-media"><div class="sm-title"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>INSÉRER LOGO / PHOTO / CACHET</div><div class="sm-row"><img id="sbLogo" src="./brand-banner.jpg" alt="Logo"><span>Logo</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'logoDataUrl')"></label><button class="sm-btn" type="button" title="Image par défaut" onclick="resetDefaultImage('logoDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div><div class="sm-row"><img id="sbOwner" src="./brand-banner.jpg" alt="Photo"><span>Photo</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'ownerPhotoDataUrl')"></label><button class="sm-btn" type="button" title="Image par défaut" onclick="resetDefaultImage('ownerPhotoDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div><div class="sm-row"><img id="sbStamp" src="./brand-banner.jpg" alt="Cachet"><span>Cachet</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'stampDataUrl')"></label><button class="sm-btn" type="button" title="Retirer" onclick="resetDefaultImage('stampDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div></div>
       <button class="nav-btn active" data-tab="pos">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         Caisse & Facturation
@@ -1484,6 +1489,7 @@ const Licence=(()=>{
       document.getElementById("cfgSyncRoom").value = state.settings.syncRoom || "";
 
       applyAdminLockUI();
+      refreshImages();
     }
 
     // ---------- Identité : fournie uniquement par code d'activation signé ----------
@@ -1498,6 +1504,51 @@ const Licence=(()=>{
       document.getElementById("idActTxt").textContent = L ? "Renouveler" : "Activer";
     }
     function lockAdmin() {}
+    const STAMP_EMPTY = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88'><rect width='88' height='88' fill='#f8fafc'/><circle cx='44' cy='44' r='30' fill='none' stroke='#94a3b8' stroke-width='3' stroke-dasharray='6 5'/></svg>");
+    function refreshImages() {
+      const logoSrc = state.settings.logoDataUrl || DEFAULT_BRAND_IMG;
+      const ownerSrc = state.settings.ownerPhotoDataUrl || DEFAULT_BRAND_IMG;
+      document.getElementById("headerLogoImg").src = logoSrc;
+      document.getElementById("homeWelcomePhoto").src = ownerSrc;
+      document.getElementById("sbLogo").src = logoSrc;
+      document.getElementById("sbOwner").src = ownerSrc;
+      document.getElementById("sbStamp").src = state.settings.stampDataUrl || STAMP_EMPTY;
+    }
+    function handleImageUpload(event, fieldKey) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = async () => {
+          const isStamp = fieldKey === "stampDataUrl";
+          const maxDim = isStamp ? 380 : 260;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          if (!isStamp) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+          ctx.drawImage(img, 0, 0, w, h);
+          state.settings[fieldKey] = isStamp ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.84);
+          await dbPut("settings", state.settings);
+          refreshImages();
+          notify("Image enregistrée.", "ok");
+        };
+        img.onerror = () => notify("Image illisible. Choisissez un fichier JPG, PNG ou WEBP.", "err");
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+    async function resetDefaultImage(fieldKey) {
+      state.settings[fieldKey] = fieldKey === "stampDataUrl" ? "" : DEFAULT_BRAND_IMG;
+      await dbPut("settings", state.settings);
+      refreshImages();
+    }
     async function saveMode() {
       state.settings.mode = document.getElementById("cfgMode").value;
       await dbPut("settings", state.settings);
