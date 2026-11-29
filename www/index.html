@@ -587,7 +587,7 @@
       .welcome-photo { width: 48px; height: 48px; }
     }
   /* ===== PORTE D'OUVERTURE ===== */
-#door{position:fixed;inset:0;z-index:1000;background:#06122b;perspective:1800px;overflow:hidden;cursor:pointer;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' fill='%230b1a3a'/%3E%3Cg fill='none' stroke='%23e6b84a' stroke-width='1.6'%3E%3Ccircle cx='18' cy='10.5' r='4.5'/%3E%3Ccircle cx='25.5' cy='18' r='4.5'/%3E%3Ccircle cx='18' cy='25.5' r='4.5'/%3E%3Ccircle cx='10.5' cy='18' r='4.5'/%3E%3Cpath d='M18 4v4M32 18h-4M18 32v-4M4 18h4'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='2.6' fill='%23f6d36b'/%3E%3Cg fill='%23c99a2e'%3E%3Ccircle cx='3' cy='3' r='1.5'/%3E%3Ccircle cx='33' cy='3' r='1.5'/%3E%3Ccircle cx='3' cy='33' r='1.5'/%3E%3Ccircle cx='33' cy='33' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+#door{position:fixed;inset:0;z-index:1000;background:#06122b;perspective:1800px;overflow:hidden;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' fill='%230b1a3a'/%3E%3Cg fill='none' stroke='%23e6b84a' stroke-width='1.6'%3E%3Ccircle cx='18' cy='10.5' r='4.5'/%3E%3Ccircle cx='25.5' cy='18' r='4.5'/%3E%3Ccircle cx='18' cy='25.5' r='4.5'/%3E%3Ccircle cx='10.5' cy='18' r='4.5'/%3E%3Cpath d='M18 4v4M32 18h-4M18 32v-4M4 18h4'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='2.6' fill='%23f6d36b'/%3E%3Cg fill='%23c99a2e'%3E%3Ccircle cx='3' cy='3' r='1.5'/%3E%3Ccircle cx='33' cy='3' r='1.5'/%3E%3Ccircle cx='3' cy='33' r='1.5'/%3E%3Ccircle cx='33' cy='33' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
 #door .leaf{position:absolute;top:0;bottom:0;width:50%;padding:32px;background:var(--pat) #0b1a3a;background-size:36px 36px;box-shadow:inset 0 0 0 3px #c99a2e,inset 0 0 0 6px #0b1a3a,inset 0 0 0 8px #e6b84a;transition:transform 1.8s cubic-bezier(.55,0,.25,1);backface-visibility:hidden;display:flex}
 #door .leaf.l{left:0;transform-origin:left center;padding-right:34px}
 #door .leaf.r{right:0;transform-origin:right center;padding-left:34px}
@@ -656,6 +656,19 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
 .sm-title{display:flex;align-items:center;gap:7px;color:#c7d2fe;font-size:10.5px;font-weight:700;letter-spacing:.6px;margin-bottom:7px}.sm-title .ico{width:17px;height:17px;color:#38bdf8}
 .sm-row{display:flex;align-items:center;gap:8px;margin-top:5px;color:#e0e7ff;font-size:12.5px}.sm-row img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff;border:1px solid rgba(255,255,255,.4)}
 .sm-row span{flex:1}.sm-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}.sm-btn:hover{background:#facc15;color:#1e1b4b}.sm-btn .ico{width:16px;height:16px}
+#door .lock,#door .hint{cursor:pointer}#door:not(.opening) .lock{animation:lk 1.6s ease-in-out infinite}@keyframes lk{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.sm-title{width:100%;background:none;border:0;cursor:pointer;margin-bottom:0;font-family:inherit}.sm-chev{margin-left:auto;transition:.2s}.side-media.open .sm-chev{transform:rotate(180deg)}
+#wpage{display:none;position:fixed;inset:0;z-index:1100;background:radial-gradient(circle at 50% 35%,#172554,#06122b);align-items:center;justify-content:space-between;flex-direction:column;padding:28px 18px;text-align:center;color:#fff;animation:wpin .8s}
+@keyframes wpin{from{opacity:0}}
+#wpage .hs{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(110px,26vw,220px);filter:drop-shadow(0 0 30px rgba(246,201,69,.6))}
+#wpage .wp-hello{font-size:clamp(22px,4.6vw,38px);font-weight:800;color:#f6c945}
+#wpage p{max-width:680px;margin:10px auto;font-size:clamp(14px,2.2vw,19px);line-height:1.5}#wpage p b{color:#f6c945}
+#wpDate{font-weight:700;color:#e8dcb0;margin-bottom:16px;font-size:clamp(13px,2vw,17px)}
+#wpStart{border:0;border-radius:999px;padding:14px 44px;font:800 18px system-ui,sans-serif;letter-spacing:2px;background:linear-gradient(90deg,#facc15,#fb923c);color:#1e1b4b;cursor:pointer;box-shadow:0 6px 24px #0008}
+#pickModal{display:none;position:fixed;inset:0;z-index:970;background:rgba(6,18,43,.72);align-items:center;justify-content:center;padding:12px}
+#pickBox{background:#fff;border-radius:16px;border:3px solid #e6b84a;padding:16px;width:min(560px,100%);max-height:92vh;display:flex;flex-direction:column}
+#pickList{overflow:auto;margin-top:8px}.pk-row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid #e2e8f0;font-size:13.5px}.pk-row span{flex:1}.pk-row small{display:block;color:#64748b}
+#counterBox{display:none;margin-top:8px;padding:10px;border:2px dashed #1e3a8a;border-radius:10px;background:#eff6ff}#counterBox input,#counterBox select{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
@@ -677,7 +690,7 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
   <div class="app-shell">
     <aside>
       <div class="side-type"><label for="cfgMode"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Type de commerce</label><select id="cfgMode" onchange="saveMode()"><option value="Commerce général">Commerce général</option><option value="Grossiste / Semi-gros">Grossiste / Semi-gros</option><option value="Quincaillerie / Matériaux">Quincaillerie / Matériaux</option><option value="Services & Vente">Services & Vente</option></select></div>
-      <div class="side-media"><div class="sm-title"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>INSÉRER LOGO / PHOTO / CACHET</div><div class="sm-row"><img id="sbLogo" src="./brand-banner.jpg" alt="Logo"><span>Logo</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'logoDataUrl')"></label><button class="sm-btn" type="button" title="Image par défaut" onclick="resetDefaultImage('logoDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div><div class="sm-row"><img id="sbOwner" src="./brand-banner.jpg" alt="Photo"><span>Photo</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'ownerPhotoDataUrl')"></label><button class="sm-btn" type="button" title="Image par défaut" onclick="resetDefaultImage('ownerPhotoDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div><div class="sm-row"><img id="sbStamp" src="./brand-banner.jpg" alt="Cachet"><span>Cachet</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'stampDataUrl')"></label><button class="sm-btn" type="button" title="Retirer" onclick="resetDefaultImage('stampDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div></div>
+      <div class="side-media"><button type="button" class="sm-title" onclick="toggleSm()"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>INSÉRER LOGO / PHOTO / CACHET<svg class="ico sm-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div id="smPanel" style="display:none"><div class="sm-row"><img id="sbLogo" src="./brand-banner.jpg" alt="Logo"><span>Logo</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'logoDataUrl')"></label><button class="sm-btn" type="button" title="Image par défaut" onclick="resetDefaultImage('logoDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div><div class="sm-row"><img id="sbOwner" src="./brand-banner.jpg" alt="Photo"><span>Photo</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'ownerPhotoDataUrl')"></label><button class="sm-btn" type="button" title="Image par défaut" onclick="resetDefaultImage('ownerPhotoDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div><div class="sm-row"><img id="sbStamp" src="./brand-banner.jpg" alt="Cachet"><span>Cachet</span><label class="sm-btn" title="Choisir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event,'stampDataUrl')"></label><button class="sm-btn" type="button" title="Retirer" onclick="resetDefaultImage('stampDataUrl')"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button></div></div></div>
       <button class="nav-btn active" data-tab="pos">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         Caisse & Facturation
@@ -784,6 +797,7 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
           <h3 class="section-title">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             Panier & Règlement détaillé
+            <button class="btn" type="button" onclick="openPicker()" title="Choisir des articles à ajouter" style="margin-left:auto;padding:5px 12px"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Articles</button>
           </h3>
           <div id="cartList"><p style="color:var(--muted);font-size:13px;">Panier vide. Cliquez sur un article à gauche.</p></div>
 
@@ -792,9 +806,17 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
               <div class="field-group">
                 <label>
                   <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  Client
+                  Client (choisir au comptoir ou sur la liste)
                 </label>
-                <select id="cartCustomer"><option value="">Client comptoir</option></select>
+                <select id="cartCustomer" onchange="cartCustChanged()"><option value="">Client au comptoir (saisir ses infos)</option></select>
+                <div id="counterBox">
+                  <b style="font-size:13px;color:#172554">Client au comptoir : saisissez ses informations</b>
+                  <input id="cbName" type="text" placeholder="Nom complet ou entreprise *" />
+                  <input id="cbPhone" type="text" placeholder="Téléphone" />
+                  <input id="cbAddr" type="text" placeholder="Adresse / Quartier" />
+                  <select id="cbType"><option value="Particulier">Particulier</option><option value="Revendeur">Revendeur / Grossiste</option><option value="Entreprise">Entreprise</option></select>
+                  <div class="row-btns"><button class="btn" type="button" onclick="saveCounterCustomer()">Enregistrer le client</button><button class="btn-sm" type="button" onclick="document.getElementById('counterBox').style.display='none'">Annuler</button></div>
+                </div>
               </div>
               <div class="field-group">
                 <label>
@@ -816,7 +838,8 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
                 </label>
                 <select id="cartPayment">
                   <option value="Espèces">Espèces</option>
-                  <option value="Mobile Money (Wave / OM)">Mobile Money (Wave / OM)</option>
+                  <option value="Wave">Wave</option>
+                  <option value="Orange Money">Orange Money</option>
                   <option value="Virement / Chèque">Virement / Chèque</option>
                   <option value="Crédit (Rien versé)">Crédit (Rien versé)</option>
                 </select>
@@ -883,13 +906,7 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
             Nouvel article / service
           </h3>
           <form id="productForm" class="form-grid">
-            <input id="prodName" type="text" placeholder="Désignation *" required />
-            <input id="prodSku" type="text" placeholder="Code-barres / SKU" />
-            <input id="prodUnit" type="text" placeholder="Unité (pièce, kg, sac...)" value="unité" />
-            <input id="prodBuy" type="number" min="0" step="any" placeholder="Prix achat *" required />
-            <input id="prodSell" type="number" min="0" step="any" placeholder="Prix vente *" required />
-            <input id="prodStock" type="number" min="0" step="any" placeholder="Stock initial *" required />
-            <input id="prodMin" type="number" min="0" step="any" placeholder="Seuil alerte" value="5" />
+            <div class="field-group"><label>Désignation * <small style="font-weight:400;color:var(--muted)">— nom de l'article ou du service</small></label><input id="prodName" type="text" placeholder="Ex: Sac de riz 50 kg" required /></div><div class="field-group"><label>Code-barres / SKU <small style="font-weight:400;color:var(--muted)">— facultatif</small></label><input id="prodSku" type="text" placeholder="Ex: 6001234567890" /></div><div class="field-group"><label>Unité de vente <small style="font-weight:400;color:var(--muted)">— pièce, kg, sac, litre…</small></label><input id="prodUnit" type="text" placeholder="Unité" value="unité" /></div><div class="field-group"><label>Prix d'achat * <small style="font-weight:400;color:var(--muted)">— ce que vous payez au fournisseur</small></label><input id="prodBuy" type="number" min="0" step="any" placeholder="Ex: 18000" required /></div><div class="field-group"><label>Prix de vente * <small style="font-weight:400;color:var(--muted)">— ce que paie le client</small></label><input id="prodSell" type="number" min="0" step="any" placeholder="Ex: 21000" required /></div><div class="field-group"><label>Stock initial * <small style="font-weight:400;color:var(--muted)">— quantité disponible aujourd'hui</small></label><input id="prodStock" type="number" min="0" step="any" placeholder="Ex: 20" required /></div><div class="field-group"><label>Seuil d'alerte <small style="font-weight:400;color:var(--muted)">— vous prévenir quand le stock descend à…</small></label><input id="prodMin" type="number" min="0" step="any" placeholder="Ex: 5" value="5" /></div>
             <button class="btn" type="submit">
               <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Ajouter l'article
@@ -1155,6 +1172,12 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
     </div>
   </div>
 
+<div id="pickModal" class="no-print"><div id="pickBox">
+  <h3 style="margin:0;color:#172554">Choisir les articles à ajouter</h3>
+  <input id="pickSearch" type="search" placeholder="Rechercher un article…" oninput="renderPicker()" style="margin-top:8px;width:100%;padding:10px;border:1px solid #94a3b8;border-radius:8px" />
+  <div id="pickList"></div>
+  <div class="row-btns"><button class="btn" type="button" onclick="document.getElementById('pickModal').style.display='none'">Terminé</button></div>
+</div></div>
 <div id="idModal" class="no-print"><div id="idBox">
   <h3><svg class="ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Activation de l'identité</h3>
   <p class="hint" style="margin:0 0 8px">Remplissez le formulaire puis touchez « GÉNÉRER LE CODE ». Envoyez le bloc obtenu à Samba Sy Logiciels.</p>
@@ -1184,9 +1207,12 @@ body.menu-open::after{content:"";position:fixed;inset:54px 0 0 0;background:#000
     <path class="sh" d="M38 72V50a32 32 0 0 1 64 0v22" fill="none" stroke="url(#gg)" stroke-width="13" stroke-linecap="round"/>
     <rect x="14" y="66" width="112" height="88" rx="15" fill="url(#gg)" stroke="#6b4e0a" stroke-width="3"/>
     <circle cx="70" cy="104" r="12" fill="#2a1c02"/><rect x="65.5" y="108" width="9" height="26" rx="3" fill="#2a1c02"/></svg>
-  <div class="hint" id="doorHint">Touchez pour ouvrir</div>
+  <div class="hint" id="doorHint">Touchez le cadenas pour ouvrir</div>
 </div>
-<div id="welcomeBanner" class="no-print"><button type="button" id="wbClose" aria-label="Fermer">×</button><span id="wbText"></span></div>
+<div id="wpage" class="no-print"><div class="hs">🤝</div><div>
+  <div class="wp-hello" id="wpHello"></div>
+  <p><b>Bienvenue</b> dans notre programme de gestion des commerces conçu par <b>SAMBA SY LOGICIELS — LA RÉNOVATION DIGITALE</b>.</p>
+  <div id="wpDate"></div><button id="wpStart" type="button">DÉMARRER</button></div></div>
 <div id="licGate" class="no-print"><div id="licBox">
   <h2>Activation du programme</h2>
   <p>Samba Sy Logiciels — activation 100 % hors ligne, sans internet.</p>
@@ -1749,7 +1775,7 @@ const Licence=(()=>{
     function renderCustomerSelect() {
       const sel = document.getElementById("cartCustomer");
       const cur = sel.value;
-      sel.innerHTML = `<option value="">Client comptoir</option>` + state.customers
+      sel.innerHTML = `<option value="">Client au comptoir (saisir ses infos)</option>` + state.customers
         .map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (Dette: ${money(c.balanceDue || 0)})</option>`)
         .join("");
       sel.value = cur;
@@ -2811,6 +2837,29 @@ const Licence=(()=>{
     });
   </script>
   <script>
+function toggleSm(){const b=document.querySelector(".side-media"),p=document.getElementById("smPanel"),o=!b.classList.contains("open");b.classList.toggle("open",o);p.style.display=o?"block":"none";}
+function cartCustChanged(){document.getElementById("counterBox").style.display=document.getElementById("cartCustomer").value===""?"block":"none";}
+async function saveCounterCustomer(){
+  const g=i=>document.getElementById(i).value.trim(),name=g("cbName");
+  if(!name)return notify("Le nom du client est obligatoire.","err");
+  if(!Licence.allow("customers",state.customers.length))return;
+  const c={id:"CLT-"+Date.now(),name,phone:g("cbPhone"),address:g("cbAddr"),type:document.getElementById("cbType").value,balanceDue:0};
+  await dbPut("customers",c);await refreshState();
+  document.getElementById("cartCustomer").value=c.id;
+  ["cbName","cbPhone","cbAddr"].forEach(i=>document.getElementById(i).value="");
+  document.getElementById("counterBox").style.display="none";notify("Client enregistré dans la base des clients.","ok");}
+function openPicker(){document.getElementById("pickSearch").value="";renderPicker();document.getElementById("pickModal").style.display="flex";}
+function renderPicker(){
+  const q=document.getElementById("pickSearch").value.trim().toLowerCase(),L=document.getElementById("pickList");
+  const list=state.products.filter(p=>!q||[p.name,p.sku].join(" ").toLowerCase().includes(q));
+  L.innerHTML="";
+  list.forEach(p=>{const n=(state.cart.find(i=>i.productId===p.id)||{}).qty||0,r=document.createElement("div");r.className="pk-row";
+    const sp=document.createElement("span");sp.textContent=p.name;const sm=document.createElement("small");sm.textContent=money(p.sellPrice)+" · stock : "+p.stock+(n?" · dans le panier : "+n:"");sp.appendChild(sm);
+    const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="+";b.disabled=Number(p.stock)<=0;b.onclick=()=>{addToCart(p.id);renderPicker();};
+    r.append(sp,b);L.appendChild(r);});
+  if(!list.length)L.innerHTML='<p style="color:#64748b">Aucun article trouvé.</p>';}
+</script>
+<script>
 const WA_ADMIN="221775731248";let reqMsg="";
 const $q=i=>document.getElementById(i);
 function b64e(s){let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
@@ -2864,33 +2913,31 @@ window.applyLicenceIdentity=async function(i){Object.assign(state.settings,{shop
   function stopAll(){stopAmb(.3);try{speechSynthesis.cancel();}catch(_){}}
   btn.onclick=e=>{e.stopPropagation();soundOn=!soundOn;try{localStorage.setItem("ssl.sound",soundOn?"on":"off");}catch(_){}setBtn();if(!soundOn)stopAll();else if(opened&&seq)startAmb();};
   let seq=false;
+  function creak(){
+    if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    try{ctx=ctx||new AC();ctx.resume();const t=ctx.currentTime,D=1.7;
+      const o=ctx.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(140,t);o.frequency.linearRampToValueAtTime(270,t+.5);o.frequency.linearRampToValueAtTime(105,t+1.05);o.frequency.linearRampToValueAtTime(330,t+D);
+      const f=ctx.createBiquadFilter();f.type="bandpass";f.Q.value=9;f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1500,t+D);
+      const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17,t+.1);g.gain.linearRampToValueAtTime(.1,t+1.2);g.gain.linearRampToValueAtTime(0,t+D);
+      const l=ctx.createOscillator();l.frequency.value=23;const lg=ctx.createGain();lg.gain.value=.05;l.connect(lg).connect(g.gain);
+      o.connect(f).connect(g).connect(ctx.destination);o.start(t);l.start(t);o.stop(t+D);l.stop(t+D);}catch(_){}
+  }
   function welcome(){
-    const d=new Date(),date=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),h=d.getHours(),m=d.getMinutes();
-    const hm=String(h).padStart(2,"0")+" h "+String(m).padStart(2,"0");
-    const speech="Bienvenue dans notre programme de gestion des commerces. Ensemble, pour une meilleure gestion, saine, transparente et rigoureuse. Aujourd'hui, c'est "+date+", il est "+h+" heures "+(m?m:"pile")+". Avec Samba Sy Logiciels, vous êtes au cœur de la rénovation digitale.";
-    const wb=$("welcomeBanner"),tx=$("wbText");tx.textContent="";
-    const p1=document.createElement("div");p1.innerHTML="<b>Bienvenue dans notre programme de gestion des commerces</b> — ensemble pour une meilleure gestion, saine, transparente et rigoureuse.";
-    const p2=document.createElement("div");p2.textContent="Aujourd’hui c’est "+date+", "+hm+". Avec SAMBA SY LOGICIELS vous êtes au cœur de la rénovation digitale.";
-    tx.append(p1,p2);wb.style.display="block";
-    let ended=false;const end=()=>{if(ended)return;ended=true;seq=false;stopAmb(2.5);setTimeout(()=>{wb.style.display="none";btn.style.display="none";},4000);};
-    $("wbClose").onclick=()=>{wb.style.display="none";};
-    setTimeout(end,32000);
-    if(soundOn&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance(speech);u.lang="fr-FR";u.rate=.95;const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang));if(v)u.voice=v;u.onend=u.onerror=()=>setTimeout(end,600);speechSynthesis.speak(u);}
-    else setTimeout(end,10000);
+    const o=state.settings||{},who=(o.ownerName||o.shopName||"").trim(),pg=$("wpage");
+    $("wpHello").textContent="Bonjour"+(who?" "+who:"")+",";
+    const tick=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");$("wpDate").textContent="Aujourd’hui c’est "+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+", "+p(d.getHours())+" h "+p(d.getMinutes())+" min "+p(d.getSeconds())+" s";};
+    tick();const iv=setInterval(tick,1000);pg.style.display="flex";
+    if(soundOn&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance("Bonjour "+who+", bienvenue dans notre programme de gestion des commerces, conçu par Samba Sy Logiciels, la rénovation digitale.");u.lang="fr-FR";u.rate=.95;const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang));if(v)u.voice=v;u.onend=u.onerror=()=>stopAmb(2.5);speechSynthesis.speak(u);}
+    else setTimeout(()=>stopAmb(2.5),8000);
+    $("wpStart").onclick=()=>{clearInterval(iv);seq=false;stopAll();pg.style.display="none";btn.style.display="none";switchTab("pos",true);};
   }
   function openDoor(){
-    if(opened)return;opened=true;seq=true;door.classList.add("opening");startAmb();
+    if(opened)return;opened=true;seq=true;creak();door.classList.add("opening");startAmb();
     setTimeout(welcome,1500);setTimeout(()=>door.remove(),3200);
   }
-  door.addEventListener("click",openDoor);
+  [door.querySelector(".lock"),$("doorHint")].forEach(e=>e.addEventListener("click",ev=>{ev.stopPropagation();openDoor();}));
   door.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDoor();}});
   setBtn();
-  // Ouverture automatique si le navigateur autorise le son sans geste (Electron/Windows) ; sinon un toucher ouvre la porte
-  setTimeout(()=>{
-    if(opened)return;
-    if(!soundOn){openDoor();return;}
-    try{const AC=window.AudioContext||window.webkitAudioContext,t=new AC();t.resume();setTimeout(()=>{const ok=t.state==="running";t.close();if(ok)openDoor();},300);}catch(_){}
-  },2200);
   // Branchement du panneau de licence
   $("licCopy").onclick=async()=>{try{await navigator.clipboard.writeText(Licence.id);notify("Identifiant copié.","ok");}catch(_){const r=document.createRange();r.selectNodeContents($("licDev"));getSelection().removeAllRanges();getSelection().addRange(r);}};
   $("licBtn").onclick=async()=>{const r=await Licence.activate($("licInput").value);if(r.err)return notify(r.err,"err");$("licInput").value="";$("licGate").style.display="none";notify("Programme activé. Merci !","ok");};
