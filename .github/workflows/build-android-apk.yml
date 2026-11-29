@@ -25,6 +25,11 @@ jobs:
       - name: Créer le projet Android
         run: npx cap add android
 
+      - name: Générer les icônes Android
+        run: |
+          npm install @capacitor/assets --no-save
+          npx capacitor-assets generate --android
+
       - name: Copier l'application dans Android
         run: npx cap sync android
 
